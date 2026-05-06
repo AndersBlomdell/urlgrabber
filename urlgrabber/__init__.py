@@ -47,11 +47,9 @@ following features:
 """
 
 try:
-    from email import message_from_string
-    from pkg_resources import get_distribution
-    pkgInfo = get_distribution(__package__).get_metadata('PKG-INFO')
-    __metadata__ = message_from_string(pkgInfo)
-    del pkgInfo
+    from importlib.metadata import distribution
+    __metadata__ = distribution(__package__).metadata
+    del distribution
 
     __version__ = __metadata__['Version']
     __author__  = __metadata__['Author']
